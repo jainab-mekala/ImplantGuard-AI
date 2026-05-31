@@ -20,9 +20,17 @@ final authStateProvider = StreamProvider.autoDispose<User?>((ref) {
 });
 
 final currentUserProfileProvider = FutureProvider.autoDispose((ref) async {
-  final user = ref.watch(authStateProvider).asData?.value;
-  final uid = user?.uid ?? PUBLIC_USER_ID;
-  return ref.watch(authServiceProvider).getUserProfile(uid);
+  final authState = ref.watch(authStateProvider);
+  
+  // Wait for auth state to resolve — don't fall back to PUBLIC_USER_ID while loading
+  return authState.when(
+    data: (user) async {
+      final uid = user?.uid ?? PUBLIC_USER_ID;
+      return ref.watch(authServiceProvider).getUserProfile(uid);
+    },
+    loading: () => null, // Return null while auth is still loading
+    error: (_, __) => null,
+  );
 });
 
 // ============= SERVICES =============

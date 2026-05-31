@@ -128,8 +128,13 @@ class DashboardScreen extends ConsumerWidget {
                             ),
                           ],
                         ),
-                        loading: () => const SizedBox.shrink(),
-                        error: (_, __) => const SizedBox.shrink(),
+                        loading: () => const Center(
+                          child: CircularProgressIndicator(color: Color(0xFF00F0FF), strokeWidth: 2),
+                        ),
+                        error: (_, __) => const Text(
+                          'Clinical Dashboard',
+                          style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800),
+                        ),
                       ),
                     ),
                   ],
